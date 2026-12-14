@@ -1,1 +1,300 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ոսկերչական խանութ</title>
+    <style>
+        :root {
+            --primary-font: 'Noto Serif Armenian', serif;
+            --secondary-font: 'Noto Sans Armenian', sans-serif;
+            --text-dark: #1a1a1a;
+            --text-light: #f4f4f4;
+            --accent-gold: #d4af37;
+            --bg-light: #fafafa;
+        }
 
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--secondary-font);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 { font-family: var(--primary-font); font-weight: 400; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+
+        /* --- Վերին մաս (Navigation) --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+            border-bottom: 1px solid #eee;
+        }
+
+        .logo {
+            font-family: var(--primary-font);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        .nav-links { display: flex; gap: 30px; list-style: none; }
+        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        /* --- Գլխավոր բաժին (Hero) --- */
+        .hero {
+            height: 100vh; width: 100%;
+            background-image: url('photo1.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding-left: 10%;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.15);
+        }
+
+        .hero-content {
+            position: relative; z-index: 2;
+            color: white; max-width: 550px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero-content h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 20px; }
+        .hero-content p { font-size: 1.2rem; margin-bottom: 30px; font-weight: 300; }
+
+        .btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background-color: white;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            border: 1px solid white;
+        }
+        .btn:hover { background-color: transparent; color: white; }
+        .btn-dark { background-color: var(--text-dark); color: white; border: 1px solid var(--text-dark); }
+        .btn-dark:hover { background-color: transparent; color: var(--text-dark); }
+
+        /* --- Կիսված բաժին --- */
+        .split-section { display: flex; flex-wrap: wrap; min-height: 80vh; }
+        .split-item {
+            flex: 1; min-width: 300px;
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden;
+        }
+        .split-item img {
+            width: 100%; height: 100%;
+            object-fit: cover;
+            position: absolute; top: 0; left: 0;
+            transition: transform 0.5s ease;
+        }
+        .split-item:hover img { transform: scale(1.05); }
+
+        .split-text {
+            position: relative; z-index: 2;
+            background: white; padding: 40px;
+            text-align: center; max-width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .split-text h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .split-text p { color: #666; margin-bottom: 20px; }
+
+        /* --- Մուգ բաժին --- */
+        .dark-feature {
+            background-color: #0f2e26;
+            color: var(--text-light);
+            padding: 100px 50px;
+            display: flex; align-items: center; justify-content: center;
+            gap: 50px; flex-wrap: wrap;
+        }
+        .dark-feature-img { flex: 1; min-width: 300px; max-width: 600px; }
+        .dark-feature-img img {
+            width: 100%; height: auto; display: block;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+        .dark-feature-text { flex: 1; min-width: 300px; max-width: 500px; }
+        .dark-feature-text h2 { font-size: 3rem; color: var(--accent-gold); margin-bottom: 20px; }
+        .dark-feature-text p { font-size: 1.1rem; margin-bottom: 30px; opacity: 0.85; }
+
+        /* --- ՊԱՏԻՆԵԼԱՑՔ (Gallery) — հեշտ ավելացնելու համար --- */
+        .gallery {
+            padding: 80px 50px;
+            background: white;
+        }
+        .gallery h2 {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+        }
+        .gallery .subtitle {
+            text-align: center;
+            color: #777;
+            margin-bottom: 50px;
+            font-size: 1.1rem;
+        }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 4px;
+            cursor: pointer;
+            background: #f0f0f0;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item .caption {
+            position: absolute;
+            bottom: 0; left: 0; right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.75));
+            color: white;
+            padding: 25px 20px 15px;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        /* --- Ներքևի մաս (Footer) --- */
+        footer {
+            background-color: #111;
+            color: #888;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 0.9rem;
+        }
+        footer p { margin-top: 10px; }
+
+        @media (max-width: 768px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+            .split-section { flex-direction: column; }
+            .dark-feature { flex-direction: column; text-align: center; }
+            .gallery { padding: 60px 20px; }
+        }
+    </style>
+
+    <!-- Հայերեն տառատեսակներ -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@300;400;600&family=Noto+Serif+Armenian:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Վերին մաս -->
+    <nav>
+        <div class="logo">ԱՆՈՒՆ</div>
+        <ul class="nav-links">
+            <li><a href="#">Հավաքածուներ</a></li>
+            <li><a href="#">Նշանադրության</a></li>
+            <li><a href="#">Մեր պատմությունը</a></li>
+            <li><a href="#">Կապ</a></li>
+        </ul>
+    </nav>
+
+    <!-- Գլխավոր բաժին (photo1.jpg) -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Թեթև<br>նրբություն։</h1>
+            <p>Բացահայտեք մեր նոր հավաքածուն՝ ստեղծված ժամանակակից կնոջ համար։</p>
+            <a href="#" class="btn">Դիտել հավաքածուն</a>
+        </div>
+    </section>
+
+    <!-- Կիսված բաժին (photo3.jpg և photo4.jpg) -->
+    <section class="split-section">
+        <div class="split-item">
+            <img src="photo3.jpg" alt="Ադամանդե մատանի">
+            <div class="split-text">
+                <h2>Մենամարգ</h2>
+                <p>Ռադիանտ կտրվածքով ադամանդ՝ 18 կարատ ոսկու վրա։ Դաստիարակված հավերժության խորհրդանիշ։</p>
+                <a href="#" class="btn btn-dark">Դիտել մատանին</a>
+            </div>
+        </div>
+        <div class="split-item">
+            <img src="photo4.jpg" alt="Մոդել՝ զարդերով">
+        </div>
+    </section>
+
+    <!-- Մուգ բաժին (photo2.jpg) -->
+    <section class="dark-feature">
+        <div class="dark-feature-img">
+            <img src="photo2.jpg" alt="Ադամանդե վզնոցներ">
+        </div>
+        <div class="dark-feature-text">
+            <h2>Բարձր ոսկերչություն</h2>
+            <p>Անզիջում փայլ։ Մեր ժառանգության հավաքածուն ներառում է ամենաբարձր որակի էթիկական ադամանդներ՝ նրբագեղ դիզայնով, որը լույսը բռնում է յուրաքանչյուր անկյունից։</p>
+            <a href="#" class="btn" style="border-color: #d4af37; color: #d4af37;">Բացահայտել</a>
+        </div>
+    </section>
+
+    <!-- ՊԱՏԻՆԵԼԱՑՔ — այստեղ հեշտությամբ ավելացրեք նոր նկարներ -->
+    <section class="gallery">
+        <h2>Մեր հավաքածուն</h2>
+        <p class="subtitle">Ընտրեք ձեր ոճը</p>
+
+        <div class="gallery-grid">
+
+            <!-- Նմուշ 1 — պատճենեք այս բլոկը նոր նկարի համար -->
+            <div class="gallery-item">
+                <img src="photo5.jpg" alt="Ապարանջան">
+                <div class="caption">Ապարանջան — ոսկի և ադամանդ</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo6.jpg" alt="Օղով">
+                <div class="caption">Օղով — սպիտակ ոսկի</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo7.jpg" alt="Ականջօղեր">
+                <div class="caption">Ականջօղեր — զմրուխտ</div>
+            </div>
+
+            <div class="gallery-item">
+                <img src="photo8.jpg" alt="Կախազարդ">
+                <div class="caption">Կախազարդ — բրիլիանտ</div>
+            </div>
+
+            <!-- Ավելացրեք այստեղ ևս ... -->
+
+        </div>
+    </section>
+
+    <!-- Ներքևի մաս -->
+    <footer>
+        <div class="logo" style="color: white; margin-bottom: 10px;">ԱՆՈՒՆ</div>
+        <p>&copy; 2026 Բոլոր իրավունքները պաշտպանված են։</p>
+        <p>Երևան • Փարիզ • Միլան</p>
+    </footer>
+
+</body>
+</html>
